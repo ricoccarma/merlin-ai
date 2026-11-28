@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #188803;
+  --color-brand-hover: #136d02;
+  --color-brand-soft: #eef6e8;
+  --color-brand-lime: #78be20;
+
+  --color-ink: #1b1b1b;
+  --color-ink-2: #3f3f3f;
+  --color-muted: #6b6b6b;
+  --color-line: #e6e6e3;
+  --color-surface: #ffffff;
+  --color-canvas: #f6f6f4;
+
+  --color-warn: #b45309;
+  --color-warn-soft: #fef3e2;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fdecec;
+  --color-info: #1d4ed8;
+  --color-info-soft: #eaf0fd;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #d6ecc6;
+}
+
+/* ---------- Componentes base ---------- */
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .panel {
+    @apply rounded-lg border border-line bg-surface;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer bg-brand text-white hover:bg-brand-hover;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer border border-line bg-surface text-ink hover:border-ink-2;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-md py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer px-3 text-ink-2 hover:bg-canvas;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-[13px];
+  }
+
+  .input {
+    @apply w-full rounded-md border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/15;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.08em] text-brand;
+  }
+
+  .label {
+    @apply text-xs font-medium uppercase tracking-wide text-muted;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium;
+  }
+  .tag-neutral { @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium bg-canvas text-ink-2; }
+  .tag-brand   { @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium bg-brand-soft text-brand; }
+  .tag-warn    { @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium bg-warn-soft text-warn; }
+  .tag-danger  { @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium bg-danger-soft text-danger; }
+  .tag-info    { @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium bg-info-soft text-info; }
+}
+
+/* ---------- Animações discretas ---------- */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+.fade-in { animation: fade-in 0.25s ease-out both; }
+
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+.route-dash { animation: dash 1.4s linear infinite; }
+
+@keyframes ping-soft {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.ping-soft {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping-soft 1.6s ease-out infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; }
